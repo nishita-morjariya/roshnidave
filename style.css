@@ -1,0 +1,394 @@
+.root
+{
+  
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+   margin: 0;
+  padding: 0;
+}
+body{
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden ;
+  background-color: rgb(249, 222, 241);
+}
+.text-pink {
+  color: #d63384 !important; /* Dark Pink */
+}
+.bg-pink{
+  background-color: pink;
+}
+.border-pink{
+  border-color : #d63384 !important;
+}
+/* ===========================
+   Navbar Styling
+   =========================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background-color: #d63384;
+  background-image: radial-gradient(circle, #ff9ecd, #d63384, #b02568);
+  background-size: 400% 400%;
+  animation: glitterMove 12s ease infinite;
+}
+@keyframes glitterMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.navbar-brand {
+  position: relative;
+  display: inline-block;
+  font-size: 1.5rem;
+  color: white;
+  font-weight: bold;
+  animation: fadeSlideIn 1.2s ease-in-out forwards;
+  transition: color 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+.navbar-brand:hover {
+  color: #f79ce1;
+  transform: scale(1.05);
+}
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.navbar-brand::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  animation: shimmer 2.5s infinite;
+}
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.navbar-nav .nav-link {
+  color: white !important;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+.navbar-nav .nav-link:hover {
+  color: #ffd1f4 !important;
+  text-decoration: underline;
+}
+.navbar-light .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+/* Animate text fade-in */
+.animate-text {
+  animation: fadeUp 1.2s ease-out forwards;
+  opacity: 0;
+}
+@keyframes fadeUp {
+  0% { transform: translateY(30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Position image for larger screens only */
+@media (min-width: 768px) {
+  .position-md-absolute {
+    position: absolute !important;
+  }
+}
+/* 
+========================
+ banner effects
+======================== */
+
+    /* Make hero carousel responsive */
+#heroCarousel img {
+  height: 70vh;       /* flexible height */
+  min-height: 400px;  /* keeps it tall enough */
+  object-fit: cover;
+}
+
+/* Text overlay responsive */
+@media (max-width: 768px) {
+  #heroCarousel .position-absolute {
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* center overlay */
+    max-width: 90%;
+  }
+}
+
+/* ===========================
+   Banner Section Styling
+   =========================== */
+#banner {
+  background-color: #f8f9fa; /* Light background */
+}
+
+#banner .banner-slider img {
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  transition: transform 0.4s ease;
+}
+
+#banner .banner-slider img:hover {
+  transform: scale(1.03);
+}
+
+#banner h1 {
+  font-size: 2.5rem;
+  color: black /* Accent pink */
+}
+
+#banner p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+#banner .btn-primary {
+  background-color: #d63384;
+  border-color: #d63384;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+#banner .btn-primary:hover {
+  background-color: #b02568;
+  transform: translateY(-2px);
+}
+/* ==============================
+     our services
+===================================== */
+/* Custom pink border */
+/* Pink border utility */
+.border-pink {
+  border-color: #d63384 !important;
+}
+
+/* Fade-in Animation */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Service Box Hover */
+.service-box {
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  border-radius: 15px;
+  padding: 20px;
+  background: #fff;
+  transition: all 0.4s ease;
+}
+
+.service-box:hover {
+  box-shadow: 0 0 25px rgba(214, 51, 132, 0.6);
+  transform: translateY(-5px);
+  background-color: #fff0f6;
+  border-color: #b02568 !important;
+}
+
+/* List Items Hover */
+.service-list li {
+  padding: 8px 0;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+.service-list li:hover {
+  color: #d63384;
+  transform: translateX(8px);
+  font-weight: 600;
+}
+/* ===========================
+button
+============================== */
+
+/* Custom pink button */
+.btn-pink {
+  background-color: #d63384;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 50px;
+  padding: 10px 25px;
+  transition: all 0.3s ease-in-out;
+  text-decoration: none;
+}
+
+.btn-pink:hover {
+  background-color: #b02568;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(214, 51, 132, 0.6);
+  transform: translateY(-3px);
+}
+
+/* ===========================
+   Responsive Fixes
+   =========================== */
+@media (max-width: 768px) {
+  #banner .row {
+    flex-direction: column-reverse; /* Image above text on mobile */
+  }
+  
+  #banner h1 {
+    font-size: 2rem;
+    text-align: center;
+  }
+
+  #banner p {
+    text-align: center;
+  }
+
+  #banner .btn-primary {
+    display: block;
+    margin: 0 auto;
+  }
+}
+
+
+
+/* ===========================
+   Overlap Image + Text Style
+   =========================== */
+.overlap-img {
+  max-width: 650px;
+  opacity: 0.85;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+.overlap-img:hover {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+/* ===========================
+   Animated Text Box + Staggered Effect
+   =========================== */
+.animate-text {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: transform 0.9s ease, opacity 0.9s ease;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+  will-change: transform, opacity;
+}
+
+.animate-text.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.animate-text h2 {
+  transition-delay: 0.2s;
+}
+.animate-text p:nth-of-type(1) {
+  transition-delay: 0.4s;
+}
+.animate-text p:nth-of-type(2) {
+  transition-delay: 0.6s;
+}
+.animate-text a {
+  transition-delay: 0.8s;
+}
+.banner-slide,
+.overlap-img,
+.navbar-brand {
+  will-change: transform, opacity;
+}
+/* ======================
+testimonial section 
+=========================== */
+.testimonial-slider {
+  display: flex;
+  transition: transform 0.6s ease-in-out;
+}
+.testimonial-slider .item {
+  min-width: 100%;
+  box-sizing: border-box;
+}
+.dots button {
+  width: 12px;
+  height: 12px;
+  margin: 0 4px;
+  border-radius: 50%;
+  border: none;
+  background: #ccc;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.dots button.active {
+  background: #d63384;
+}
+.prev-btn, .next-btn {
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+  color: #d63384;
+}
+
+/* 
+===========================
+footer 
+============================ 
+*/
+#footer {
+  background: linear-gradient(120deg, #ff9ecd, #d63384, #b02568);
+  background-size: 400% 400%;
+  animation: glitterMove 20s ease infinite; /* Slower for footer */
+  color: white;
+  padding: 40px 20px; /* Add breathing space */
+}
+#footer a {
+  color: white;
+  transition: color 0.3s ease;
+}
+#footer a:hover {
+  color: #ffd1f4;
+  text-decoration: underline;
+}
+.fitem
+{
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  text-decoration: none;
+}
+/* ===========================
+   Responsive Adjustments
+   =========================== */
+@media (max-width: 992px) {
+  .navbar-brand { font-size: 1.4rem; }
+}
+@media (max-width: 768px) {
+  .banner-slider {
+    height: 200px; /* Shorter for small screens */
+  }
+}
+@media (max-width: 768px) {
+  #footer .row > div {
+    margin-bottom: 25px;
+    text-align: center;
+  }
+}
+@media (max-width: 768px) {
+  .navbar-brand { font-size: 1.2rem; }
+  .position-md-absolute {
+    position: static !important;
+    transform: none !important;
+    margin-top: 1.5rem;
+  }
+  .overlap-img {
+    width: 100%;
+    max-width: 100%;
+  }
+}
